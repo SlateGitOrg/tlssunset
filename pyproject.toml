@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tlssunset"
+version = "0.1.0"
+description = "Replay logged TLS ClientHellos against a proposed server config and report which client cohorts would fail the handshake."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "tlssunset contributors" }]
+keywords = ["tls", "network-security", "cipher-suites", "ja3", "pci-dss"]
+dependencies = ["typer>=0.12", "rich>=13"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "hypothesis>=6.100", "ruff>=0.5"]
+
+[project.scripts]
+tlssunset = "tlssunset.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tlssunset"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = [".tmp"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
